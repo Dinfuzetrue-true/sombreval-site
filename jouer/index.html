@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le village s’éveille… | Sombreval</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C111C">
+<script src="../config.js"></script>
+<script>
+// le réveil du serveur part avant tout le reste : images et polices attendront
+window.REVEIL = { t: performance.now(), p: fetch(SOMBREVAL.jeu + '/api/health', { cache: 'no-store' }) }; REVEIL.p.catch(function () {});
+</script>
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/creepster.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="attente">
+<div id="village"></div>
+<h1 class="annonce" id="titre">Le village s’éveille…</h1>
+<div class="veille" role="status">
+  <p class="phrase" id="phrase">On frappe aux volets…</p>
+  <small id="note">Une vingtaine de secondes : le serveur dort quand personne ne joue.</small>
+  <a class="plaque petite" id="encore" href="" hidden>Réessayer</a>
+</div>
+<noscript><style>.attente .annonce, .attente .veille { opacity: 1; } #phrase, #note { display: none; }</style><p class="veille" style="opacity:1">Le jeu a besoin de JavaScript pour s’ouvrir.</p></noscript>
+<script src="../village.js"></script>
+<script src="jouer.js"></script>
+</body>
+</html>

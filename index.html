@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sombreval : le jeu de rôles cachés de vos soirées entre amis</title>
+<meta name="description" content="Le village dort et quelqu’un ment. De 6 à 24 joueurs autour de la même table, un téléphone chacun, 59 rôles, et une voix qui raconte la nuit.">
+<meta name="theme-color" content="#0C111C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Sombreval">
+<meta property="og:description" content="Le village dort. Autour de la table, quelqu’un ment.">
+<meta property="og:image" content="https://dinfuzetrue-true.github.io/sombreval-site/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/creepster.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="barre flottante" id="barre"><a class="marque" href="#haut">Sombreval</a><a class="plaque petite" href="jouer/" data-jouer>Jouer</a></div>
+
+<header class="ouverture" id="haut">
+  <div id="village"></div>
+  <h1 class="nom"><span class="invisible">Sombreval</span>
+    <svg viewBox="0 0 296 104" aria-hidden="true"><text class="ombre" x="148" y="67">Sombreval</text><text class="sang" x="148" y="64">Sombreval</text><g id="coulures"></g></svg>
+  </h1>
+  <div class="propos">
+    <p class="accroche"><span>Le village dort.</span> <span>Autour de la table, quelqu’un ment.</span></p>
+    <p class="quoi">Le jeu de rôles cachés de vos soirées entre amis : de 6 à 24 joueurs dans la même pièce, un téléphone chacun, et une voix qui raconte la nuit.</p>
+    <p class="boutons"><a class="plaque" href="jouer/" data-jouer>Jouer dans le navigateur</a><span class="plaque bientot" data-play>Bientôt sur Google Play</span></p>
+  </div>
+  <p class="volets" id="volets" aria-live="polite">Frappez aux volets : l’un d’eux cache un loup.</p>
+</header>
+
+<main>
+<section class="partie" id="partie">
+  <div class="colonne">
+    <h2>Une nuit à Sombreval, du salon au bûcher</h2>
+    <div class="fil">
+      <ol class="etapes">
+        <li>
+          <figure class="cadre"><img src="img/ecran_salon.webp" width="660" height="1423" alt="Le salon d’une partie, avec son code et les joueurs déjà installés" loading="lazy" decoding="async"></figure>
+          <h3>Un code, et la table joue</h3>
+          <p>L’hôte ouvre un salon et montre son QR code. Chacun le scanne, choisit un nom et un visage. Rien à imprimer, rien à distribuer, rien à perdre sous le canapé.</p>
+        </li>
+        <li>
+          <figure class="cadre"><img src="img/ecran_role.webp" width="660" height="1423" alt="La carte de Cupidon, distribuée en secret sur le téléphone d’un joueur" loading="lazy" decoding="async"></figure>
+          <h3>Votre rôle, pour vous seul</h3>
+          <p>La carte se retourne sur votre téléphone. Loup-Garou, Voyante, Cupidon ou un autre des 59 rôles : lisez-la, rangez-la, et prenez l’air innocent.</p>
+        </li>
+        <li>
+          <figure class="cadre"><img src="img/ecran_nuit.webp" width="660" height="1423" alt="L’écran de nuit d’un joueur que l’appli vient de réveiller" loading="lazy" decoding="async"></figure>
+          <h3>La nuit, l’appli raconte</h3>
+          <p>Tout le monde ferme les yeux. Une voix appelle les rôles l’un après l’autre, et le téléphone de ceux qu’elle réveille vibre dans leur main. Personne n’a rien entendu.</p>
+        </li>
+        <li>
+          <figure class="cadre"><img src="img/ecran_vote.webp" width="660" height="1423" alt="Le vote du village autour de la table, des fils rouges vers les suspects" loading="lazy" decoding="async"></figure>
+          <h3>Le jour, on s’accuse</h3>
+          <p>Le village compte ses morts, puis cherche un coupable. On parle fort, on se contredit, on vote. À l’écran, un fil rouge relie chaque accusateur à son suspect.</p>
+        </li>
+      </ol>
+      <div><div class="scene" id="scene" data-n="0" aria-hidden="true">
+        <i class="astre lune"></i><i class="astre soleil"></i>
+        <div class="cadre">
+        <img src="img/ecran_salon.webp" width="660" height="1423" alt="" loading="lazy" decoding="async" class="vue">
+        <img src="img/ecran_role.webp" width="660" height="1423" alt="" loading="lazy" decoding="async">
+        <img src="img/ecran_nuit.webp" width="660" height="1423" alt="" loading="lazy" decoding="async">
+        <img src="img/ecran_vote.webp" width="660" height="1423" alt="" loading="lazy" decoding="async">
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="roles" id="roles">
+  <div class="colonne">
+    <h2>59 rôles, et personne n’avouera le sien</h2>
+    <p class="sous">Composez le village à votre goût ou prenez une composition toute prête. Chaque carte dit exactement ce qu’elle peut faire, et le grimoire de l’appli l’explique à qui a oublié.</p>
+  </div>
+  <div class="main" id="main" tabindex="-1"></div>
+  <p class="boutons"><button class="plaque papier petite" type="button" id="redonner">Redistribuer</button></p>
+  <div class="registre">
+    <h3>Le registre du village</h3>
+    <div class="camps">
+      <div class="camp village"><h4>Le village <b>40</b></h4><ul><li>Ankou</li><li>Apprentie Voyante</li><li>Astronome</li><li>Bouffon</li><li>Brebis Galeuse</li><li>Cartomancienne</li><li>Chaman</li><li>Chaperon Rouge</li><li>Chasseur</li><li>Commère</li><li>Cupidon</li><li>Curieuse</li><li>Dictateur</li><li>Dompteur</li><li>Doyen</li><li>Fossoyeur</li><li>Goupil</li><li>Gouvernante</li><li>Héritier</li><li>Jeteuse de Sorts</li><li>Juge de Paix</li><li>Jumelles</li><li>Lycan</li><li>Marionnettiste</li><li>Mégère</li><li>Mentaliste</li><li>Nécromancien</li><li>Noctambule</li><li>Oiseau de Malheur</li><li>Preux Chevalier</li><li>Prince</li><li>Protecteur</li><li>Pyromancien</li><li>Saltimbanque</li><li>Sorcière</li><li>Triplés</li><li>Villageois</li><li>Villageois Intègre</li><li>Voleur</li><li>Voyante</li></ul></div>
+      <div class="camp"><h4>La meute <b>6</b></h4><ul><li>Loup Ancestral</li><li>Loup Baratineur</li><li>Loup Lettré</li><li>Loup Vorace</li><li>Loup-Garou</li><li>Loup-Garou Voyant</li></ul></div>
+      <div class="camp seuls"><h4>Les solitaires <b>10</b></h4><ul><li>Ange</li><li>Gourou</li><li>Lapin Blanc</li><li>Loup des Neiges</li><li>Ménestrel</li><li>Mercenaire</li><li>Pyromane</li><li>Rat Pesteux</li><li>Tanneur</li><li>Tueur en Série</li></ul></div>
+      <div class="camp"><h4>Les ambigus <b>3</b></h4><ul><li>Demi-Loup</li><li>Enfant des Bois</li><li>Maudit</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="morts" id="morts">
+  <div class="colonne">
+    <div>
+      <h2><span>Mort dès la première nuit ?</span> <span>Votre soirée commence.</span></h2>
+      <p class="intro">Les morts ne regardent pas les autres s’amuser. Ils savent tout, ils en parlent entre eux, et ils ont de l’argent à dépenser.</p>
+      <dl>
+        <div><dt>La veillée</dt><dd>La messagerie des défunts. On y commente chaque mensonge des vivants, qui n’en sauront rien.</dd></div>
+        <div><dt>La Bourse des âmes</dt><dd>Dix écus à parier sur la suite : le prochain condamné, le camp vainqueur. Plus c’est improbable, plus ça rapporte.</dd></div>
+        <div><dt>Le Comptoir des gages</dt><dd>À la fin, les écus gagnés achètent des gages pour les autres. L’hôte choisit jusqu’où ça va, et chacun peut dire non.</dd></div>
+      </dl>
+    </div>
+    <figure class="cadre"><img src="img/ecran_morts.webp" width="660" height="1423" alt="La Bourse des âmes : un joueur mort parie ses dix écus" loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="gages">
+    <p>Quatre gages pris au hasard sur le Comptoir</p>
+    <ul>
+      <li style="--r:-1.1deg"><b>Doux</b>Parler avec l’accent marseillais jusqu’au premier mort de la prochaine partie, peuchère.</li>
+      <li style="--r:.7deg"><b>Corsé</b>Parler comme un GPS au premier débat : « Au prochain suspect, tournez à gauche. »</li>
+      <li style="--r:-.5deg"><b>Hard</b>Jouer avec Flore la plus grande scène d’amour du cinéma. Le dialogue ne parle que de fromage.</li>
+      <li style="--r:1.2deg"><b>Infernal</b>Finir chaque prise de parole par un hurlement à la lune, pendant toute la prochaine partie.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="table" id="table">
+  <div class="colonne">
+    <h2>Posez un téléphone au milieu de la table. <span>Il s’occupe du reste.</span></h2>
+    <ul>
+      <li><h3>Sans meneur</h3><p>L’appli appelle les rôles, compte les voix et annonce les morts. Personne ne reste sur le côté pour raconter.</p></li>
+      <li><h3>Avec un meneur, si vous en tenez un bon</h3><p>Il garde la main sur le rythme et sur le récit. Son écran lui montre qui est qui, et qui doit se réveiller.</p></li>
+      <li><h3>Avec le son</h3><p>Voix de narrateur en français, musiques et bruitages. Branchez le téléphone du milieu sur une enceinte et baissez la lumière.</p></li>
+      <li><h3>Sur la télé</h3><p>L’écran du village suit la partie pour toute la pièce : qui s’éveille, qui vote, qui manque au matin.</p></li>
+    </ul>
+    <figure class="tele"><div class="ecran"><img src="img/tele.webp" width="1280" height="720" alt="L’écran du village sur une télé : au matin, les fenêtres s’ouvrent une par une" loading="lazy" decoding="async"></div><figcaption>Au matin, les fenêtres s’ouvrent une par une. Celle de Bérénice reste fermée.</figcaption></figure>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="colonne">
+    <h2>Avant d’éteindre la lumière</h2>
+    <dl>
+      <div><dt>Faut-il installer quelque chose ?</dt><dd>Non. Sombreval s’ouvre dans le navigateur d’un téléphone, d’une tablette ou d’un ordinateur. L’appli Android arrive sur Google Play.</dd></div>
+      <div><dt>Et avec un iPhone ?</dt><dd>Par le navigateur, dans la même partie que les autres.</dd></div>
+      <div><dt>Faut-il créer un compte ?</dt><dd>Non. Un nom suffit. Pas de publicité, pas de traceur, et la partie s’efface une fois le salon fermé.</dd></div>
+      <div><dt>Combien faut-il être ?</dt><dd>De 6 à 24 joueurs, chacun avec son téléphone et une connexion Internet.</dd></div>
+      <div><dt>Peut-on jouer à distance ?</dt><dd>Sombreval est fait pour une seule et même pièce. Un mensonge se lit sur un visage.</dd></div>
+      <div><dt>Et si personne ne connaît les règles ?</dt><dd>L’appli dit à chacun quoi faire et quand le faire. Le grimoire détaille les 59 rôles, même en pleine partie.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="aube" id="aube">
+  <div id="matin"></div>
+  <h2><span>Le jour se lève.</span> <span>Qui manque à l’appel ?</span></h2>
+  <p class="boutons"><a class="plaque" href="jouer/" data-jouer>Jouer dans le navigateur</a><span class="plaque bientot" data-play>Bientôt sur Google Play</span></p>
+</section>
+</main>
+
+<footer class="pied"><span class="marque">Sombreval</span><nav aria-label="Liens utiles"><a href="confidentialite/">Confidentialité</a><a href="privacy/" lang="en" hreflang="en">Privacy</a><a data-contact hidden>Nous écrire</a></nav></footer>
+
+<script src="village.js"></script>
+<script src="site.js"></script>
+<script src="accueil.js"></script>
+</body>
+</html>
