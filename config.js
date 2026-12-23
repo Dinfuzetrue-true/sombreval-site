@@ -1,7 +1,7 @@
 // Adresses du site de Sombreval : c'est le seul fichier à modifier.
 window.SOMBREVAL = {
-  // serveur du jeu, sans barre à la fin ; deviendra https://jouer.sombreval.fr
-  jeu: 'https://sombreval.whitestone-dde9c2a4.germanywestcentral.azurecontainerapps.io',
+  // serveur du jeu, sans barre à la fin
+  jeu: 'https://jouer.sombreval.fr',
   // fiche de l'appli sur Google Play ; tant que c'est vide, la page affiche « Bientôt sur Google Play »
   playStore: '',
   // adresse de contact montrée en bas de page et sur la page de confidentialité ; vide = rien
