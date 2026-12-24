@@ -5,7 +5,6 @@
   if (C.playStore) tous('[data-play]').forEach(function (e) {
     var a = document.createElement('a'); a.className = 'plaque papier'; a.href = C.playStore; a.textContent = 'Télécharger sur Google Play'; e.replaceWith(a);
   });
-  tous('[data-contact]').forEach(function (e) { if (C.contact) { e.href = 'mailto:' + C.contact; e.hidden = false; if (e.closest('.texte')) e.textContent = C.contact; } });
   var dernier = 0;
   function reveille() { if (Date.now() - dernier < 5e4) return; dernier = Date.now(); fetch(C.jeu + '/api/health', { cache: 'no-store' }).catch(function () {}); }
   var jouer = tous('[data-jouer]');
